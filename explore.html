@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>选择《游历五山》出发点 · 华南农业大学数字校园</title>
+<link rel="canonical" href="https://kevinyoung-kw.github.io/scau-four-seasons/explore.html">
+<script>
+  // Keep the school domain stable. Only forward known routes, never arbitrary queries.
+  const base = 'https://kevinyoung-kw.github.io/scau-four-seasons/';
+  const stop = /^#[a-z0-9_.-]{1,64}$/i.test(location.hash) ? location.hash : '';
+  const atlas = /^\/explore(?:\.html)?\/?$/.test(location.pathname);
+  const game = /^\/play(?:\.html)?\/?$/.test(location.pathname);
+  const page = stop === '#album' ? '' : atlas ? 'explore.html' : game || stop ? 'play.html' : '';
+  const dest = new URL(page, base);
+  const query = new URLSearchParams(location.search);
+  if (query.get('quality') === 'clear') dest.searchParams.set('quality', 'clear');
+  if (page === 'play.html') {
+    if (query.get('open') === 'map') dest.searchParams.set('open', 'map');
+    const season = query.get('season');
+    if (['spring','summer','autumn','winter'].includes(season)) dest.searchParams.set('season', season);
+  }
+  dest.hash = stop;
+  location.replace(dest.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://kevinyoung-kw.github.io/scau-four-seasons/explore.html"></noscript>
+<style>
+  body {margin:0;min-height:100svh;display:grid;place-items:center;background:#f5f2e9;color:#184737;font:18px/1.8 system-ui,sans-serif}
+  a {color:inherit;text-underline-offset:.4em}
+</style>
+</head>
+<body>
+<main><a href="https://kevinyoung-kw.github.io/scau-four-seasons/explore.html">选择《游历五山》出发点 · 华南农业大学数字校园 →</a></main>
+</body>
+</html>
